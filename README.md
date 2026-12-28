@@ -1,3 +1,4 @@
+
 # PSCB – Week 1 Assignment 1
 
 ## Project Title: Titanic Survival Prediction
@@ -45,8 +46,8 @@ python assignment_1.py
 ```
 
 ### Assignment Information
-- Program: PSCB
-- Week: 01
-- Assignment: 01
-- Topic: Titanic Survival Prediction
-
+- **Program:** PSCB_AI
+- **Week:** 01
+- **Assignment:** 01
+- **Topic:** Titanic Survival Prediction
+- **Submission Date:** 28th December 2026 (Monday)
