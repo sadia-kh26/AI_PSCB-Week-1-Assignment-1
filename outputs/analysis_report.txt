@@ -1,0 +1,429 @@
+
+=================================================================
+PART 1: DATASET UNDERSTANDING
+=================================================================
+
+First 10 Records:
+ PassengerId  Survived  Pclass                                                Name    Sex  Age  SibSp  Parch           Ticket    Fare Cabin Embarked
+           1         0       3                             Braund, Mr. Owen Harris   male 22.0      1      0        A/5 21171  7.2500   NaN        S
+           2         1       1 Cumings, Mrs. John Bradley (Florence Briggs Thayer) female 38.0      1      0         PC 17599 71.2833   C85        C
+           3         1       3                              Heikkinen, Miss. Laina female 26.0      0      0 STON/O2. 3101282  7.9250   NaN        S
+           4         1       1        Futrelle, Mrs. Jacques Heath (Lily May Peel) female 35.0      1      0           113803 53.1000  C123        S
+           5         0       3                            Allen, Mr. William Henry   male 35.0      0      0           373450  8.0500   NaN        S
+           6         0       3                                    Moran, Mr. James   male  NaN      0      0           330877  8.4583   NaN        Q
+           7         0       1                             McCarthy, Mr. Timothy J   male 54.0      0      0            17463 51.8625   E46        S
+           8         0       3                      Palsson, Master. Gosta Leonard   male  2.0      3      1           349909 21.0750   NaN        S
+           9         1       3   Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg) female 27.0      0      2           347742 11.1333   NaN        S
+          10         1       2                 Nasser, Mrs. Nicholas (Adele Achem) female 14.0      1      0           237736 30.0708   NaN        C
+
+Last 5 Records:
+ PassengerId  Survived  Pclass                                     Name    Sex  Age  SibSp  Parch     Ticket  Fare Cabin Embarked
+         887         0       2                    Montvila, Rev. Juozas   male 27.0      0      0     211536 13.00   NaN        S
+         888         1       1             Graham, Miss. Margaret Edith female 19.0      0      0     112053 30.00   B42        S
+         889         0       3 Johnston, Miss. Catherine Helen "Carrie" female  NaN      1      2 W./C. 6607 23.45   NaN        S
+         890         1       1                    Behr, Mr. Karl Howell   male 26.0      0      0     111369 30.00  C148        C
+         891         0       3                      Dooley, Mr. Patrick   male 32.0      0      0     370376  7.75   NaN        Q
+
+Dataset Dimensions:
+Rows: 891
+Columns: 12
+
+Dataset Information:
+<class 'pandas.DataFrame'>
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 12 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   PassengerId  891 non-null    int64  
+ 1   Survived     891 non-null    int64  
+ 2   Pclass       891 non-null    int64  
+ 3   Name         891 non-null    str    
+ 4   Sex          891 non-null    str    
+ 5   Age          714 non-null    float64
+ 6   SibSp        891 non-null    int64  
+ 7   Parch        891 non-null    int64  
+ 8   Ticket       891 non-null    str    
+ 9   Fare         891 non-null    float64
+ 10  Cabin        204 non-null    str    
+ 11  Embarked     889 non-null    str    
+dtypes: float64(2), int64(5), str(5)
+memory usage: 83.7 KB
+
+Data Types:
+PassengerId      int64
+Survived         int64
+Pclass           int64
+Name               str
+Sex                str
+Age            float64
+SibSp            int64
+Parch            int64
+Ticket             str
+Fare           float64
+Cabin              str
+Embarked           str
+dtype: object
+
+Statistical Summary:
+        PassengerId    Survived      Pclass                     Name   Sex         Age       SibSp       Parch  Ticket        Fare Cabin Embarked
+count    891.000000  891.000000  891.000000                      891   891  714.000000  891.000000  891.000000     891  891.000000   204      889
+unique          NaN         NaN         NaN                      891     2         NaN         NaN         NaN     681         NaN   147        3
+top             NaN         NaN         NaN  Braund, Mr. Owen Harris  male         NaN         NaN         NaN  347082         NaN    G6        S
+freq            NaN         NaN         NaN                        1   577         NaN         NaN         NaN       7         NaN     4      644
+mean     446.000000    0.383838    2.308642                      NaN   NaN   29.699118    0.523008    0.381594     NaN   32.204208   NaN      NaN
+std      257.353842    0.486592    0.836071                      NaN   NaN   14.526497    1.102743    0.806057     NaN   49.693429   NaN      NaN
+min        1.000000    0.000000    1.000000                      NaN   NaN    0.420000    0.000000    0.000000     NaN    0.000000   NaN      NaN
+25%      223.500000    0.000000    2.000000                      NaN   NaN   20.125000    0.000000    0.000000     NaN    7.910400   NaN      NaN
+50%      446.000000    0.000000    3.000000                      NaN   NaN   28.000000    0.000000    0.000000     NaN   14.454200   NaN      NaN
+75%      668.500000    1.000000    3.000000                      NaN   NaN   38.000000    1.000000    0.000000     NaN   31.000000   NaN      NaN
+max      891.000000    1.000000    3.000000                      NaN   NaN   80.000000    8.000000    6.000000     NaN  512.329200   NaN      NaN
+
+Numerical Columns:
+['PassengerId', 'Survived', 'Pclass', 'Age', 'SibSp', 'Parch', 'Fare']
+
+Categorical Columns:
+['Name', 'Sex', 'Ticket', 'Cabin', 'Embarked']
+
+Target Column: Survived
+0 = Did not survive
+1 = Survived
+
+Useful Prediction Features:
+Pclass, Sex, Age, SibSp, Parch, Fare, Embarked
+
+=================================================================
+PART 2: DATA CLEANING AND PREPROCESSING
+=================================================================
+
+Missing Values Before Cleaning:
+             Missing Values  Missing Percentage
+PassengerId               0                0.00
+Survived                  0                0.00
+Pclass                    0                0.00
+Name                      0                0.00
+Sex                       0                0.00
+Age                     177               19.87
+SibSp                     0                0.00
+Parch                     0                0.00
+Ticket                    0                0.00
+Fare                      0                0.00
+Cabin                   687               77.10
+Embarked                  2                0.22
+
+Duplicate Records: 0
+
+Missing Values After Cleaning:
+PassengerId    0
+Survived       0
+Pclass         0
+Name           0
+Sex            0
+Age            0
+SibSp          0
+Parch          0
+Ticket         0
+Fare           0
+Cabin          0
+Embarked       0
+
+Cleaned Dataset Shape: (891, 12)
+
+Outlier Detection using IQR Method:
+Age: 11 outliers (Lower: -6.69, Upper: 64.81)
+Fare: 116 outliers (Lower: -26.72, Upper: 65.63)
+Graph saved: 01_outlier_detection.png
+
+Outliers are retained because extreme ages and high fares
+may represent valid passenger information.
+
+Columns Excluded from Machine Learning:
+PassengerId: Row identifier
+Name: Almost unique text
+Ticket: Mostly ticket codes
+Cabin: Approximately 77% missing values
+
+=================================================================
+PART 3: EXPLORATORY DATA ANALYSIS (EDA)
+=================================================================
+
+Survival Counts:
+Survived
+0    549
+1    342
+
+Survival Percentages:
+Survived
+0    61.62
+1    38.38
+
+Survival Rate by Sex (%):
+Sex
+female    74.20
+male      18.89
+
+Survival Rate by Pclass (%):
+Pclass
+1    62.96
+2    47.28
+3    24.24
+
+Survival Rate by Embarked (%):
+Embarked
+C    55.36
+Q    38.96
+S    33.90
+
+Survival Rate by SibSp (%):
+SibSp
+0    34.54
+1    53.59
+2    46.43
+3    25.00
+4    16.67
+5     0.00
+8     0.00
+
+Survival Rate by Parch (%):
+Parch
+0    34.37
+1    55.08
+2    50.00
+3    60.00
+4     0.00
+5    20.00
+6     0.00
+
+Survival Rate by Gender and Passenger Class:
+Pclass      1      2      3
+Sex                        
+female  0.968  0.921  0.500
+male    0.369  0.157  0.135
+
+Average Age by Survival Status:
+Survived
+0    30.63
+1    28.34
+
+Fare Statistics by Survival Status:
+           mean  median  min     max
+Survived                            
+0         22.12    10.5  0.0  263.00
+1         48.40    26.0  0.0  512.33
+
+Correlation Matrix:
+          Survived  Pclass   Age  SibSp  Parch  Fare
+Survived      1.00   -0.34 -0.08  -0.04   0.08  0.26
+Pclass       -0.34    1.00 -0.37   0.08   0.02 -0.55
+Age          -0.08   -0.37  1.00  -0.31  -0.19  0.10
+SibSp        -0.04    0.08 -0.31   1.00   0.41  0.16
+Parch         0.08    0.02 -0.19   0.41   1.00  0.22
+Fare          0.26   -0.55  0.10   0.16   0.22  1.00
+
+EDA Observations:
+1. Survival rate differs between male and female passengers.
+2. Passenger class is associated with survival.
+3. Age and family information may provide useful patterns.
+4. Ticket fare may be associated with survival.
+
+=================================================================
+PART 4: DATA VISUALIZATION
+=================================================================
+Graph saved: 02_survival_distribution.png
+Graph saved: 03_survival_by_gender.png
+Graph saved: 04_survival_by_class.png
+Graph saved: 05_age_distribution.png
+Graph saved: 06_fare_by_survival.png
+Graph saved: 07_correlation_heatmap.png
+
+Visualization Observations:
+1. Most passengers did not survive.
+2. Female passengers had a higher survival rate.
+3. First-class passengers had a higher survival rate.
+4. Most passengers were young adults.
+5. Survivors generally paid higher fares.
+6. Pclass and Fare show noticeable relationships with survival.
+
+=================================================================
+PART 5: PREPARE DATA FOR MACHINE LEARNING
+=================================================================
+
+Training Data Shape: (712, 7)
+Testing Data Shape: (179, 7)
+
+Input Features:
+['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
+
+Target Variable: Survived
+
+Train/Test Split:
+80% Training Data
+20% Testing Data
+
+Preprocessing Steps:
+1. Missing numerical values: Median imputation
+2. Numerical scaling: StandardScaler
+3. Missing categorical values: Most frequent value
+4. Categorical encoding: OneHotEncoder
+
+=================================================================
+PART 6: CLASSIFICATION MODELS
+=================================================================
+
+MODEL 1: LOGISTIC REGRESSION
+
+Logistic Regression Predictions:
+[0 0 0 0 1 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1 0 1 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0
+ 0 0 1 0 1 0 1 1 0 0 0 1 1 1 1 1 0 1 0 0 0 1 0 1 1 0 0 0 1 1 0 0 0 1 0 1 1
+ 0 0 0 0 0 1 0 0 0 0 1 0 0 1 1 1 0 0 0 0 0 1 1 0 0 0 0 1 1 1 0 0 0 0 0 0 0
+ 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 1 0 0 0 1 0 0 0 0 0
+ 1 1 0 0 1 1 0 1 0 0 0 1 1 1 1 1 1 1 0 0 1 1 0 0 1 0 1 0 0 1 0]
+
+MODEL 2: DECISION TREE
+
+Actual vs Predicted Values:
+ Actual  Predicted
+      0          0
+      0          0
+      1          0
+      0          0
+      1          1
+      1          0
+      1          1
+      0          0
+      0          0
+      0          0
+      0          0
+      0          0
+      1          0
+      0          0
+      0          0
+      0          0
+      0          0
+      0          0
+      0          0
+      1          1
+
+Decision Tree Depth Experiment:
+Max Depth  Training Accuracy  Testing Accuracy
+        1              0.789             0.777
+        2              0.805             0.760
+        3              0.833             0.793
+        4              0.841             0.788
+        5              0.865             0.760
+        7              0.893             0.799
+       10              0.945             0.793
+     None              0.983             0.804
+
+Observation:
+Training accuracy may increase with tree depth.
+A deep tree may overfit the training data.
+Max depth 3 is used for the final Decision Tree model.
+
+=================================================================
+PART 7: MODEL EVALUATION AND COMPARISON
+=================================================================
+
+Model Performance Comparison:
+              Model  Accuracy  Precision  Recall  F1 Score
+Logistic Regression     0.804      0.793   0.667     0.724
+      Decision Tree     0.793      0.864   0.551     0.673
+Graph saved: 08_model_confusion_matrices.png
+Graph saved: 09_model_performance_comparison.png
+
+Evaluation Metric Definitions:
+Accuracy: Overall percentage of correct predictions.
+Precision: Correct positive predictions among predicted positives.
+Recall: Correctly identified actual survivors.
+F1 Score: Balance between precision and recall.
+Confusion Matrix: Displays correct and incorrect predictions.
+
+Model Comparison Observation:
+Higher accuracy in this test split: Logistic Regression
+
+=================================================================
+PART 8: NEW PREDICTIONS AND SUBMISSION
+=================================================================
+
+New Passenger Details:
+ Pclass    Sex  Age  SibSp  Parch  Fare Embarked
+      2 female   28      0      1  26.0        S
+
+New Passenger Prediction:
+Predicted Result: Survived
+
+Cleaned dataset saved successfully.
+
+Test Dataset Predictions:
+ PassengerId  Survived
+         892         0
+         893         0
+         894         0
+         895         0
+         896         1
+         897         0
+         898         1
+         899         0
+         900         1
+         901         0
+
+Submission file saved successfully.
+
+Agreement with Gender Submission Sample: 0.94
+Note: This is agreement with a sample prediction file, not actual test accuracy.
+
+=================================================================
+FINAL REPORT
+=================================================================
+
+DATASET SUMMARY
+Total Passengers: 891
+Total Columns: 12
+Target Variable: Survived
+
+DATA CLEANING SUMMARY
+Age: Missing values filled using median.
+Embarked: Missing values filled using mode.
+Cabin: Missing values marked as Unknown.
+Duplicates: Checked and removed.
+Outliers: Detected and retained.
+
+EDA FINDINGS
+Overall Survival Percentage: 38.38
+
+Survival Rate by Gender:
+Sex
+female    74.20
+male      18.89
+
+Survival Rate by Passenger Class:
+Pclass
+1    62.96
+2    47.28
+3    24.24
+
+FEATURES USED
+['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
+
+MACHINE LEARNING MODELS
+1. Logistic Regression
+2. Decision Tree (Max Depth = 3)
+
+MODEL EVALUATION RESULTS
+              Model  Accuracy  Precision  Recall  F1 Score
+Logistic Regression     0.804      0.793   0.667     0.724
+      Decision Tree     0.793      0.864   0.551     0.673
+
+CONCLUSION
+Gender and passenger class showed clear patterns associated with passenger survival.
+Logistic Regression and Decision Tree were evaluated using accuracy, precision, recall and F1 score.
+The results are based on one train/test split. Small differences should not be over-interpreted.
+
+OUTPUT FILES
+1. analysis_report.txt
+2. cleaned_titanic.csv
+3. submission.csv
+4. Nine visualization graphs
+
+=================================================================
+ASSIGNMENT COMPLETED SUCCESSFULLY
+=================================================================
